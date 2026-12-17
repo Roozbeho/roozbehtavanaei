@@ -1,54 +1,575 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Roozbeh Tavanaei | Computer Vision &amp; Multimodal Learning</title><style>
-@font-face{font-family:Inter;src:url('fonts/inter-regular.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url('fonts/inter-bold.woff') format('woff');font-style:normal;font-weight:600 900;font-display:swap}
-:root{--ink:#172b4d;--accent:#4f5da8;--accent-dark:#39478e;--canvas:#f8fafc;--white:#fff;--text:#334155;--muted:#64748b;--edge:#e2e8f0;--soft:#eef0fa;--shadow:0 6px 24px rgba(23,43,77,.045)}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;color:var(--text);background:var(--canvas);font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.65}a{text-decoration:none;color:inherit}button,input{font:inherit}h1,h2,h3,p{margin:0}a:focus-visible,button:focus-visible,label:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.site{min-height:100vh}.nav{position:sticky;top:0;z-index:10;background:#fffffffa;backdrop-filter:blur(12px);border-bottom:1px solid var(--edge)}.nav-inner{max-width:1180px;margin:auto;min-height:75px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:24px}.brand{font-size:18px;font-weight:700;letter-spacing:-.04em;color:var(--ink)}.navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--text)}.navlinks a{transition:color .18s}.navlinks a:hover,.navlinks a.active{color:var(--accent-dark)}.navlinks a:last-child{padding:7px 15px;border:1px solid #cdd4e8;border-radius:6px;color:var(--accent-dark);font-weight:700}
-.content{max-width:1110px;margin:auto;padding:0 32px}.hero{display:grid;grid-template-columns:1fr 240px;align-items:center;gap:56px;padding:60px 0 42px}.hero h1{font-size:clamp(38px,5vw,56px);font-weight:700;line-height:1.12;letter-spacing:-.055em;color:var(--ink)}.subtitle{font-size:20px;color:var(--accent-dark);margin:12px 0 18px;font-weight:700;letter-spacing:-.02em}.intro{font-size:16px;max-width:655px;color:var(--text);line-height:1.75}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.button{padding:9px 16px;border:1px solid #d5dce9;border-radius:7px;color:var(--ink);font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;background:#fff;transition:background .18s,border .18s,transform .18s}.button:hover{background:var(--soft);border-color:#b9c3e1;transform:translateY(-1px)}.primary{background:var(--ink);border-color:var(--ink);color:#fff}.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.social{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;margin-top:17px;color:var(--accent-dark);font-weight:700}.social a:hover{text-decoration:underline}
-.portrait{width:100%;aspect-ratio:4/4.5;overflow:hidden;border-radius:14px;background:linear-gradient(148deg,#e1e6f4,#f2f5fa);display:grid;place-items:center;position:relative;text-align:center;border:1px solid #d7dfee;box-shadow:var(--shadow)}.portrait img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.silhouette{width:102px;height:102px;border-radius:50%;background:#c9d2e7;position:relative;margin:0 auto 15px;overflow:hidden}.silhouette:before{content:"";position:absolute;background:#f2f5fa;width:36px;height:36px;top:16px;left:33px;border-radius:50%}.silhouette:after{content:"";position:absolute;background:#f2f5fa;width:76px;height:65px;top:56px;left:13px;border-radius:50% 50% 0 0}.photo-label{position:absolute;bottom:12px;left:12px;right:12px;background:#fff;color:var(--accent-dark);border:1px solid #d7dfee;cursor:pointer;border-radius:6px;font-size:13px;font-weight:700;padding:8px;z-index:2;box-shadow:0 2px 6px #172b4d0a}
-.section{border-top:1px solid var(--edge);padding:36px 0 40px}.section-title{font-size:27px;color:var(--ink);letter-spacing:-.04em;margin-bottom:20px;font-weight:700;display:flex;align-items:center;gap:12px}.section-title:before{content:"";height:24px;width:4px;background:var(--accent);border-radius:3px}.muted{color:var(--muted);font-size:14px}
-.research-tags{display:flex;flex-wrap:wrap;gap:9px}.tag{padding:6px 13px;border:1px solid #dce1f0;background:var(--soft);color:var(--accent-dark);border-radius:6px;font-size:14px}
-.papers{display:grid;gap:14px}.paper{display:grid;grid-template-columns:230px minmax(0,1fr);gap:25px;border:1px solid var(--edge);background:#fff;border-radius:12px;padding:18px;align-items:center;box-shadow:var(--shadow);transition:border-color .18s,box-shadow .18s}.paper:hover,.project:hover{border-color:#c3cae4;box-shadow:0 7px 22px #172b4d0c}.paper h3,.project h3,.row h3{line-height:1.42;font-size:18px;color:var(--ink);letter-spacing:-.025em}.paper p,.project p,.row p{font-size:15px;color:var(--text);margin:7px 0}.status{display:inline-block;color:var(--accent-dark);background:var(--soft);padding:3px 8px;border-radius:5px;font-size:13px;font-weight:700;margin-bottom:8px}.visual{height:150px;overflow:hidden;border-radius:8px;position:relative;background:var(--soft);display:grid;place-items:center;padding:12px}.graph{background:#203859;color:white}.graph-diagram{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;position:relative}.nodecol{display:grid;gap:12px}.node{padding:6px 8px;border:1px solid #aebfe2;background:#344d77;border-radius:5px;font-size:11px;text-align:center}.graph .middle{color:#e4e9ff;border-color:#a6b0e8;background:#4f5da8;align-self:center}.survey{background:#e8ecf7;display:flex;gap:9px;justify-content:center;align-items:center}.sheet{width:57px;height:98px;background:#fff;border:1px solid #c5d0e7;box-shadow:0 4px 8px #2c476413;padding:12px 8px;transform:rotate(-7deg);border-radius:4px}.sheet:nth-child(2){height:115px;transform:rotate(0)}.sheet:nth-child(3){transform:rotate(7deg)}.sheet i{display:block;height:4px;background:#cbd4e9;margin-bottom:7px;border-radius:2px}.sheet i:first-child{height:7px;background:var(--accent)}
-.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.project{border:1px solid var(--edge);background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:border-color .18s,box-shadow .18s}.project-content{padding:19px;display:flex;flex-direction:column;flex:1}.project .visual{height:145px;border-radius:0}.pitch{background:#205449;border:12px solid #1c463d;position:relative;display:block}.pitch:before{content:"";position:absolute;inset:8px 24px;border:1px solid #b1d0b1;background:linear-gradient(to right,transparent 49.6%,#b1d0b1 49.7%,#b1d0b1 50.3%,transparent 50.4%)}.pitch:after{content:"";position:absolute;left:50%;top:50%;width:43px;height:43px;border:1px solid #b1d0b1;border-radius:50%;transform:translate(-50%,-50%)}.point{position:absolute;display:block;width:11px;height:11px;border:2px solid #fff;background:#a5c4ed;border-radius:50%;z-index:1}.rag{background:#e9edf8;display:flex;gap:7px;justify-content:center}.rag b{background:#fff;border:1px solid #bdc9e6;padding:9px 5px;border-radius:5px;font-size:12px;color:var(--accent-dark);text-align:center}.wave{background:#203859;display:flex;align-items:center;justify-content:center;gap:4px}.wave i{width:7px;border-radius:4px;background:#aeb8ed}.tech{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}.tech span{font-size:12px;color:var(--accent-dark);background:var(--soft);border-radius:4px;padding:3px 7px}.resource{display:inline-block;font-size:14px;color:var(--accent-dark);font-weight:700;margin-top:8px;align-self:flex-start}.resource:hover{text-decoration:underline}
-.rows{display:grid;gap:0}.row{display:grid;grid-template-columns:145px minmax(0,1fr);gap:24px;padding:19px 0;border-bottom:1px solid var(--edge)}.row:last-child{border-bottom:0}.year{font-size:14px;color:var(--muted);padding-top:3px;font-weight:700}.timeline{position:relative;display:grid;gap:0}.timeline .row{grid-template-columns:156px minmax(0,1fr);border-bottom:0;position:relative;padding:14px 0 24px;gap:29px}.timeline .row:last-child{padding-bottom:8px}.timeline .row>div:nth-child(2){position:relative;padding-left:23px;border-left:2px solid #cdd5ea}.timeline .row>div:nth-child(2):before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--canvas)}.timeline .row:has(+.row)>div:nth-child(2):after{content:"";position:absolute;width:2px;background:#cdd5ea;left:-2px;bottom:-38px;height:38px}.education h3{font-size:18px;color:var(--ink)}.footer{border-top:1px solid var(--edge);padding:26px 0 40px;color:var(--muted);font-size:14px}.footer strong{color:var(--ink);font-size:17px}.footer p{margin-top:5px}.textlink{color:var(--accent-dark);font-weight:700}.textlink:hover{text-decoration:underline}.skills-list{display:flex;gap:8px;flex-wrap:wrap}
-@media(min-width:1450px){.hero{padding-top:70px}}
-@media(max-width:900px){.nav-inner{gap:16px;padding:0 24px}.navlinks{gap:13px}.hero{grid-template-columns:1fr 190px;gap:25px}.paper{grid-template-columns:170px 1fr}.projects{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:650px){html{scroll-padding-top:142px}.nav-inner{min-height:auto;padding:14px 20px;display:block}.navlinks{margin-top:9px;gap:8px 13px}.navlinks a:last-child{padding:3px 10px}.content{padding:0 18px}.hero{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:20px;padding:27px 0 32px}.portrait{width:155px;height:175px;border-radius:10px}.hero h1{font-size:37px}.subtitle{font-size:17px}.paper{grid-template-columns:1fr}.visual{height:140px}.projects{grid-template-columns:1fr}.section-title{font-size:24px}.row,.timeline .row{grid-template-columns:1fr;gap:3px}.timeline .row>div:nth-child(2){padding-left:19px}.timeline .row:has(+.row)>div:nth-child(2):after{display:none}.timeline .row{padding-bottom:18px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
-/* Talk posters preserve their original aspect ratios. */
-.talks-grid{display:grid;gap:14px}.talk-card{grid-template-columns:190px minmax(0,1fr);align-items:center}.talk-poster{display:flex;align-items:center;justify-content:center;min-height:194px;border-radius:8px;background:#eef0fa;padding:10px;overflow:hidden}.talk-poster img{height:184px;width:auto;max-width:100%;object-fit:contain;display:block;border-radius:4px;box-shadow:0 3px 12px #172b4d25;transition:transform .2s ease}.talk-poster:hover img{transform:scale(1.025)}.talk-card .year{display:inline-block;margin-bottom:7px}.talk-links{display:flex;gap:18px;flex-wrap:wrap}.talk-links .resource{margin-top:8px}
-@media(max-width:650px){.talk-card{grid-template-columns:1fr}.talk-poster{min-height:200px}.talk-poster img{height:200px}}
-.graphcomp-figure{display:flex;align-items:center;justify-content:center;min-height:180px;padding:4px;background:#fff;border:1px solid var(--edge);border-radius:8px;overflow:hidden}.graphcomp-figure img{display:block;width:100%;height:auto;object-fit:contain;transition:opacity .18s}.graphcomp-figure:hover img{opacity:.9}.portrait img{object-position:center 42%;}.dated-entry .row{grid-template-columns:minmax(0,1fr) max-content;gap:24px;align-items:start;padding:4px 0 8px;border:0}.dated-entry .year{text-align:right;white-space:nowrap;line-height:1.55}.dated-entry .entry-details{min-width:0}.dated-entry .entry-details p:last-child{margin-bottom:0}@media(max-width:650px){.dated-entry .row{grid-template-columns:1fr;gap:8px}.dated-entry .year{text-align:left;padding-top:0}}.dated-entry .row{position:relative;padding-left:23px;margin-left:5px;border-left:2px solid #cdd5ea}.dated-entry .row::before{content:"";position:absolute;left:-6px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--canvas)}@media(max-width:650px){.dated-entry .row{padding-left:19px}}.teaching-courses{list-style:none;padding:0 0 0 23px;margin:0 0 0 5px;border-left:2px solid #cdd5ea}.teaching-courses li{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:12px 24px;align-items:start;padding:13px 0;border-bottom:1px solid var(--edge)}.teaching-courses li:last-child{border-bottom:0;padding-bottom:5px}.teaching-courses h4{font-size:16px;line-height:1.45;color:var(--ink);font-weight:600;margin:0}.teaching-courses p{font-size:15px;line-height:1.5;color:var(--text);margin:3px 0 0}.teaching-courses .year{font-weight:600}@media(max-width:650px){.teaching-courses{padding-left:19px}.teaching-courses li{grid-template-columns:1fr;gap:4px}}</style></head>
-<body>
-<div class="site"><header class="nav"><div class="nav-inner"><a class="brand" href="#home">Roozbeh Tavanaei</a><nav class="navlinks"><a href="#publications">Publications</a><a href="#talks">Talks</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="cv.pdf" target="_blank">CV</a></nav></div></header>
-<main class="content">
-<section class="hero" id="home"><div class="hero-copy"><h1>Roozbeh Tavanaei</h1><p class="intro" style="margin-top:22px">I am an undergraduate student pursuing a B.Sc. in Computer Science at <strong>K. N. Toosi University of Technology (KNTU)</strong>, with research experience at the <strong>Autonomous Intelligent Systems Laboratory (AISL)</strong> at Amirkabir University of Technology.</p><p class="intro" style="margin-top:14px">My research interests lie at the intersection of <strong>Computer Vision, Vision-Language Models (VLMs), and Representation Learning</strong>, with a particular focus on compositional understanding, scene graph understanding, and graph representation learning.</p><div class="actions"><a class="button primary" href="cv.pdf" target="_blank">View CV</a><a class="button" href="#publications">Publications</a><a class="button" href="#contact">Contact</a></div><div class="social"><a href="https://github.com/Roozbeho" target="_blank" rel="noopener">GitHub</a><a href="https://www.linkedin.com/in/roozbeh-tavanaei" target="_blank" rel="noopener">LinkedIn</a><a href="mailto:roozbehtavanaee@gmail.com">Email</a></div></div><div class="portrait" id="portrait"><img src="images/roozbeh-tavanaei.webp" width="1433" height="2048" alt="Roozbeh Tavanaei"></div></section>
-<section class="section" id="education"><h2 class="section-title">Education</h2><div class="dated-entry"><article class="row"><div class="entry-details"><h3>B.Sc. in Computer Science</h3><p>K. N. Toosi University of Technology</p><p><strong>GPA: 18.51/20 · Class rank: 1st</strong></p></div><div class="year">Oct 2023 – Present</div></article></div></section>
-<section class="section" id="publications"><h2 class="section-title">Publications &amp; Manuscripts</h2><div class="papers">
-<article class="paper"><a class="graphcomp-figure" href="research/graphcomp-figure.png" target="_blank" rel="noopener" aria-label="View full GraphComp figure"><img src="research/graphcomp-figure.png" width="1524" height="1513" loading="lazy" alt="GraphComp example showing visual and textual graphs for matching and hard-negative captions"></a><div><span class="status">Manuscript in preparation</span><h3>Beyond Bag-of-Words: Learning Structured Representations for Vision-Language Compositionality</h3><p><strong>Roozbeh Tavanaei</strong>, Fardin Ayar, Maryam Abdolali, Ehsan Javanmardi, Manabu Tsukada, Mahdi Javanmardi</p><p>GraphComp explores structured visual-textual representations for compositional understanding in contrastive vision-language models.</p></div></article>
-<article class="paper"><div class="visual survey" aria-label="Illustrative research documents"><div class="sheet"><i></i><i></i><i></i><i></i><i></i></div><div class="sheet"><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="sheet"><i></i><i></i><i></i><i></i><i></i></div></div><div><span class="status">TechRxiv preprint · 2026</span><h3>Compositionality in Contrastive Vision-Language Models: A Survey of Methods and Benchmarks</h3><p>Maryam Abdolali, Fardin Ayar, <strong>Roozbeh Tavanaei</strong>, Saba Fathi, Arshia Momtazi, Ehsan Javanmardi, Manabu Tsukada, Mahdi Javanmardi</p><p>A survey of methods and benchmarks for compositional understanding in contrastive VLMs. Under review at Applied Soft Computing, as listed in CV.</p><a class="resource" href="https://doi.org/10.36227/techrxiv.177004940.09969046/v1" target="_blank" rel="noopener">Read preprint</a></div></article></div></section>
-<section class="section" id="talks"><h2 class="section-title">Talks &amp; Presentations</h2><div class="talks-grid">
-<article class="paper talk-card"><a class="talk-poster" href="posters/frontiers-in-ai.webp" target="_blank" rel="noopener" aria-label="View full Frontiers in AI poster"><img src="posters/frontiers-in-ai.webp" width="1449" height="2048" loading="lazy" alt="Official Frontiers in AI poster for Roozbeh Tavanaei's visual representation learning talk"></a><div><span class="year">13 December 2026</span><h3>The Evolution of Visual Representation Learning: From ViT to Multimodal Foundation Models</h3><p>Frontiers in AI · K. N. Toosi University of Technology</p><p>From vision transformers and self-supervised learning to vision-language supervision and multimodal foundation models.</p><div class="talk-links"><a class="resource" href="https://sites.google.com/view/maryamabdolali/frontiers-in-ai-bootcamp?authuser=0" target="_blank" rel="noopener">Workshop page</a></div></div></article>
-<article class="paper talk-card"><a class="talk-poster" href="posters/diffusion-workshop.webp" target="_blank" rel="noopener" aria-label="View full Diffusion Models workshop poster"><img src="posters/diffusion-workshop.webp" width="1280" height="1763" loading="lazy" alt="Official 18th Iranian Statistics Conference poster for Diffusion Models for Image Generation workshop"></a><div><span class="year">29 August 2026</span><h3>Diffusion Models for Image Generation: From Theory to Practice</h3><p>18th Iranian Statistics Conference · Workshop</p><p>Mathematical foundations of diffusion models, denoising, sampling, conditional generation and modern text-to-image architectures.</p><div class="talk-links"><a class="resource" href="https://youtu.be/gLMtD114iI8?si=LhyiadzwV0bXF_BT" target="_blank" rel="noopener">Watch recording</a><a class="resource" href="https://sites.google.com/view/maryamabdolali/diffusion-workshop?authuser=0" target="_blank" rel="noopener">Workshop page</a></div></div></article></div></section>
-<section class="section" id="projects"><h2 class="section-title">Selected Projects</h2><div class="projects">
-<article class="project"><div class="visual pitch"><i class="point" style="left:25%;top:25%"></i><i class="point" style="left:33%;top:70%"></i><i class="point" style="left:42%;top:45%;background:#eac67e"></i><i class="point" style="left:70%;top:30%;background:#eac67e"></i><i class="point" style="left:75%;top:75%"></i></div><div class="project-content"><h3>Football Vision Analytics</h3><p>Player detection, tracking, team classification, ball possession and tactical visualization.</p><div class="tech"><span>Python</span><span>YOLOv8</span><span>OpenCV</span></div><a class="resource" href="https://github.com/Roozbeho/Football-Vision-Analytics" target="_blank" rel="noopener">View on GitHub</a></div></article>
-<article class="project"><div class="visual rag"><b>Query</b><span>→</span><b>Retrieve</b><span>→</span><b>Rerank</b></div><div class="project-content"><h3>Retrieval-Augmented Generation</h3><p>Hybrid retrieval with dense embeddings, BM25, semantic search and neural reranking.</p><div class="tech"><span>Python</span><span>Transformers</span><span>BM25</span></div><a class="resource" href="https://github.com/Roozbeho/Najm-NLP" target="_blank" rel="noopener">View on GitHub</a></div></article>
-<article class="project"><div class="visual wave" aria-label="Illustrative signal features"><i style="height:25px"></i><i style="height:50px"></i><i style="height:38px"></i><i style="height:80px"></i><i style="height:106px"></i><i style="height:43px"></i><i style="height:65px"></i><i style="height:90px"></i><i style="height:30px"></i><i style="height:53px"></i><i style="height:20px"></i></div><div class="project-content"><h3>STW-NET-D</h3><p>Deep learning detection of cache side-channel attacks using wavelet features and knowledge distillation.</p><div class="tech"><span>PyTorch</span><span>CNN</span><span>C</span></div><a class="resource" href="https://github.com/Roozbeho/Cache-attack-detection" target="_blank" rel="noopener">View on GitHub</a></div></article>
-</div></section>
-<section class="section" id="experience"><h2 class="section-title">Research Experience</h2><div class="dated-entry"><article class="row"><div class="entry-details"><h3>Research Assistant Intern</h3><p>Autonomous Intelligent Systems Laboratory · Amirkabir University of Technology</p><p>Research on vision-language models, scene graph understanding, graph representations and compositional reasoning.</p><p><strong>Supervisors:</strong> Prof. Maryam Abdolali and Prof. Mahdi Javanmardi</p></div><div class="year">Jul 2025 – Present</div></article></div></section>
-<section class="section" id="teaching"><h2 class="section-title">Teaching Experience</h2><div class="dated-entry"><article class="row"><div class="entry-details"><h3>Teaching Assistant</h3><p>K. N. Toosi University of Technology</p></div><div class="year">2024 – Present</div></article><ul class="teaching-courses">
-<li><div><h4>Artificial Intelligence</h4><p>Under the supervision of Dr. Saadat</p></div><span class="year">Oct 2026 – Feb 2027</span></li>
-<li><div><h4>Operating Systems</h4><p>Under the supervision of Dr. Saadat</p></div><span class="year">Oct 2026 – Feb 2027</span></li>
-<li><div><h4>Data Mining</h4><p>Under the supervision of Dr. Abdolali</p></div><span class="year">Feb 2026 – Jul 2026</span></li>
-<li><div><h4>Advanced Programming</h4><p>Under the supervision of Dr. Ahmadzadeh</p></div><span class="year">Feb 2026 – Jul 2026</span></li>
-<li><div><h4>Foundations of Theory of Computation</h4><p>Under the supervision of Dr. Jowhari</p></div><span class="year">Feb 2026 – Jul 2026</span></li>
-<li><div><h4>Fundamentals of Computer and Programming</h4><p>Under the supervision of Dr. Ahmadzadeh</p></div><span class="year">Oct 2025 – Feb 2026</span></li>
-</ul></div></section>
-<footer id="contact" class="footer"><strong>Contact</strong><p><a class="textlink" href="mailto:roozbehtavanaee@gmail.com">roozbehtavanaee@gmail.com</a> · Tehran, Iran · <a class="textlink" href="cv.pdf" target="_blank">Curriculum Vitae</a></p></footer>
-</main></div>
-<script>
-const links=[...document.querySelectorAll('.navlinks a[href^="#"]')];const sectionMap=links.map(a=>[a,document.querySelector(a.getAttribute('href'))]).filter(x=>x[1]);
-function updateNav(){let current=sectionMap[0];for(const pair of sectionMap){if(pair[1].getBoundingClientRect().top<=145)current=pair;}for(const [a] of sectionMap){a.classList.toggle('active',a===current[0]);if(a===current[0])a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}}
-window.addEventListener('scroll',updateNav,{passive:true});updateNav();
-</script></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Roozbeh Tavanaei | Computer Vision &amp; Multimodal Learning</title>
+    <style>
+      @font-face{font-family:Inter;src:url('fonts/inter-regular.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
+      @font-face{font-family:Inter;src:url('fonts/inter-bold.woff') format('woff');font-style:normal;font-weight:600 900;font-display:swap}
+      :root{--ink:#172b4d;--accent:#4f5da8;--accent-dark:#39478e;--canvas:#f8fafc;--white:#fff;--text:#334155;--muted:#64748b;--edge:#e2e8f0;--soft:#eef0fa;--shadow:0 6px 24px rgba(23,43,77,.045)}
+      *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;color:var(--text);background:var(--canvas);font-family:Inter,Arial,sans-serif;font-size:16px;line-height:1.65}a{text-decoration:none;color:inherit}button,input{font:inherit}h1,h2,h3,p{margin:0}a:focus-visible,button:focus-visible,label:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+      .site{min-height:100vh}.nav{position:sticky;top:0;z-index:10;background:#fffffffa;backdrop-filter:blur(12px);border-bottom:1px solid var(--edge)}.nav-inner{max-width:1180px;margin:auto;min-height:75px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:24px}.brand{font-size:18px;font-weight:700;letter-spacing:-.04em;color:var(--ink)}.navlinks{display:flex;align-items:center;gap:20px;flex-wrap:wrap;font-size:14px;color:var(--text)}.navlinks a{transition:color .18s}.navlinks a:hover,.navlinks a.active{color:var(--accent-dark)}.navlinks a:last-child{padding:7px 15px;border:1px solid #cdd4e8;border-radius:6px;color:var(--accent-dark);font-weight:700}
+      .content{max-width:1110px;margin:auto;padding:0 32px}.hero{display:grid;grid-template-columns:1fr 240px;align-items:center;gap:56px;padding:60px 0 42px}.hero h1{font-size:clamp(38px,5vw,56px);font-weight:700;line-height:1.12;letter-spacing:-.055em;color:var(--ink)}.subtitle{font-size:20px;color:var(--accent-dark);margin:12px 0 18px;font-weight:700;letter-spacing:-.02em}.intro{font-size:16px;max-width:655px;color:var(--text);line-height:1.75}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:24px}.button{padding:9px 16px;border:1px solid #d5dce9;border-radius:7px;color:var(--ink);font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;background:#fff;transition:background .18s,border .18s,transform .18s}.button:hover{background:var(--soft);border-color:#b9c3e1;transform:translateY(-1px)}.primary{background:var(--ink);border-color:var(--ink);color:#fff}.primary:hover{background:var(--accent-dark);border-color:var(--accent-dark)}.social{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;margin-top:17px;color:var(--accent-dark);font-weight:700}.social a:hover{text-decoration:underline}
+      .portrait{width:100%;aspect-ratio:4/4.5;overflow:hidden;border-radius:14px;background:linear-gradient(148deg,#e1e6f4,#f2f5fa);display:grid;place-items:center;position:relative;text-align:center;border:1px solid #d7dfee;box-shadow:var(--shadow)}.portrait img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.silhouette{width:102px;height:102px;border-radius:50%;background:#c9d2e7;position:relative;margin:0 auto 15px;overflow:hidden}.silhouette:before{content:"";position:absolute;background:#f2f5fa;width:36px;height:36px;top:16px;left:33px;border-radius:50%}.silhouette:after{content:"";position:absolute;background:#f2f5fa;width:76px;height:65px;top:56px;left:13px;border-radius:50% 50% 0 0}.photo-label{position:absolute;bottom:12px;left:12px;right:12px;background:#fff;color:var(--accent-dark);border:1px solid #d7dfee;cursor:pointer;border-radius:6px;font-size:13px;font-weight:700;padding:8px;z-index:2;box-shadow:0 2px 6px #172b4d0a}
+      .section{border-top:1px solid var(--edge);padding:36px 0 40px}.section-title{font-size:27px;color:var(--ink);letter-spacing:-.04em;margin-bottom:20px;font-weight:700;display:flex;align-items:center;gap:12px}.section-title:before{content:"";height:24px;width:4px;background:var(--accent);border-radius:3px}.muted{color:var(--muted);font-size:14px}
+      .research-tags{display:flex;flex-wrap:wrap;gap:9px}.tag{padding:6px 13px;border:1px solid #dce1f0;background:var(--soft);color:var(--accent-dark);border-radius:6px;font-size:14px}
+      .papers{display:grid;gap:14px}.paper{display:grid;grid-template-columns:230px minmax(0,1fr);gap:25px;border:1px solid var(--edge);background:#fff;border-radius:12px;padding:18px;align-items:center;box-shadow:var(--shadow);transition:border-color .18s,box-shadow .18s}.paper:hover,.project:hover{border-color:#c3cae4;box-shadow:0 7px 22px #172b4d0c}.paper h3,.project h3,.row h3{line-height:1.42;font-size:18px;color:var(--ink);letter-spacing:-.025em}.paper p,.project p,.row p{font-size:15px;color:var(--text);margin:7px 0}.status{display:inline-block;color:var(--accent-dark);background:var(--soft);padding:3px 8px;border-radius:5px;font-size:13px;font-weight:700;margin-bottom:8px}.visual{height:150px;overflow:hidden;border-radius:8px;position:relative;background:var(--soft);display:grid;place-items:center;padding:12px}.graph{background:#203859;color:white}.graph-diagram{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;position:relative}.nodecol{display:grid;gap:12px}.node{padding:6px 8px;border:1px solid #aebfe2;background:#344d77;border-radius:5px;font-size:11px;text-align:center}.graph .middle{color:#e4e9ff;border-color:#a6b0e8;background:#4f5da8;align-self:center}.survey{background:#e8ecf7;display:flex;gap:9px;justify-content:center;align-items:center}.sheet{width:57px;height:98px;background:#fff;border:1px solid #c5d0e7;box-shadow:0 4px 8px #2c476413;padding:12px 8px;transform:rotate(-7deg);border-radius:4px}.sheet:nth-child(2){height:115px;transform:rotate(0)}.sheet:nth-child(3){transform:rotate(7deg)}.sheet i{display:block;height:4px;background:#cbd4e9;margin-bottom:7px;border-radius:2px}.sheet i:first-child{height:7px;background:var(--accent)}
+      .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.project{border:1px solid var(--edge);background:#fff;border-radius:12px;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column;transition:border-color .18s,box-shadow .18s}.project-content{padding:19px;display:flex;flex-direction:column;flex:1}.project .visual{height:145px;border-radius:0}.pitch{background:#205449;border:12px solid #1c463d;position:relative;display:block}.pitch:before{content:"";position:absolute;inset:8px 24px;border:1px solid #b1d0b1;background:linear-gradient(to right,transparent 49.6%,#b1d0b1 49.7%,#b1d0b1 50.3%,transparent 50.4%)}.pitch:after{content:"";position:absolute;left:50%;top:50%;width:43px;height:43px;border:1px solid #b1d0b1;border-radius:50%;transform:translate(-50%,-50%)}.point{position:absolute;display:block;width:11px;height:11px;border:2px solid #fff;background:#a5c4ed;border-radius:50%;z-index:1}.wave{background:#203859;display:flex;align-items:center;justify-content:center;gap:4px}.wave i{width:7px;border-radius:4px;background:#aeb8ed}.tech{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:8px}.tech span{font-size:12px;color:var(--accent-dark);background:var(--soft);border-radius:4px;padding:3px 7px}.resource{display:inline-block;font-size:14px;color:var(--accent-dark);font-weight:700;margin-top:8px;align-self:flex-start}.resource:hover{text-decoration:underline}
+      .rows{display:grid;gap:0}.row{display:grid;grid-template-columns:145px minmax(0,1fr);gap:24px;padding:19px 0;border-bottom:1px solid var(--edge)}.row:last-child{border-bottom:0}.year{font-size:14px;color:var(--muted);padding-top:3px;font-weight:700}.timeline{position:relative;display:grid;gap:0}.timeline .row{grid-template-columns:156px minmax(0,1fr);border-bottom:0;position:relative;padding:14px 0 24px;gap:29px}.timeline .row:last-child{padding-bottom:8px}.timeline .row>div:nth-child(2){position:relative;padding-left:23px;border-left:2px solid #cdd5ea}.timeline .row>div:nth-child(2):before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--canvas)}.timeline .row:has(+.row)>div:nth-child(2):after{content:"";position:absolute;width:2px;background:#cdd5ea;left:-2px;bottom:-38px;height:38px}.education h3{font-size:18px;color:var(--ink)}.footer{border-top:1px solid var(--edge);padding:26px 0 40px;color:var(--muted);font-size:14px}.footer strong{color:var(--ink);font-size:17px}.footer p{margin-top:5px}.textlink{color:var(--accent-dark);font-weight:700}.textlink:hover{text-decoration:underline}.skills-list{display:flex;gap:8px;flex-wrap:wrap}
+      @media(min-width:1450px){.hero{padding-top:70px}}
+      @media(max-width:900px){.nav-inner{gap:16px;padding:0 24px}.navlinks{gap:13px}.hero{grid-template-columns:1fr 190px;gap:25px}.paper{grid-template-columns:170px 1fr}.projects{grid-template-columns:repeat(2,1fr)}}
+      @media(max-width:650px){html{scroll-padding-top:142px}.nav-inner{min-height:auto;padding:14px 20px;display:block}.navlinks{margin-top:9px;gap:8px 13px}.navlinks a:last-child{padding:3px 10px}.content{padding:0 18px}.hero{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:20px;padding:27px 0 32px}.portrait{width:155px;height:175px;border-radius:10px}.hero h1{font-size:37px}.subtitle{font-size:17px}.paper{grid-template-columns:1fr}.visual{height:140px}.projects{grid-template-columns:1fr}.section-title{font-size:24px}.row,.timeline .row{grid-template-columns:1fr;gap:3px}.timeline .row>div:nth-child(2){padding-left:19px}.timeline .row:has(+.row)>div:nth-child(2):after{display:none}.timeline .row{padding-bottom:18px}}
+      @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+      /* Talk posters preserve their original aspect ratios. */
+      .talks-grid{display:grid;gap:14px}.talk-card{grid-template-columns:190px minmax(0,1fr);align-items:center}.talk-poster{display:flex;align-items:center;justify-content:center;min-height:194px;border-radius:8px;background:#eef0fa;padding:10px;overflow:hidden}.talk-poster img{height:184px;width:auto;max-width:100%;object-fit:contain;display:block;border-radius:4px;box-shadow:0 3px 12px #172b4d25;transition:transform .2s ease}.talk-poster:hover img{transform:scale(1.025)}.talk-card .year{display:inline-block;margin-bottom:7px}.talk-links{display:flex;gap:18px;flex-wrap:wrap}.talk-links .resource{margin-top:8px}
+      @media(max-width:650px){.talk-card{grid-template-columns:1fr}.talk-poster{min-height:200px}.talk-poster img{height:200px}}
+      .graphcomp-figure{display:flex;align-items:center;justify-content:center;min-height:180px;padding:4px;background:#fff;border:1px solid var(--edge);border-radius:8px;overflow:hidden}.graphcomp-figure img{display:block;width:100%;height:auto;object-fit:contain;transition:opacity .18s}.graphcomp-figure:hover img{opacity:.9}
+      .education-meta { text-align: right; }
+      .education-meta p { margin: 7px 0 0; font-size: 15px; }
+      @media (max-width: 650px) {
+        .education-meta .year { text-align: right; }
+      }
+      .survey-figure {
+        height: 180px;
+        padding: 0;
+      }
+      .survey-figure img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+      .portrait img{object-position:center 42%;}.dated-entry .row{grid-template-columns:minmax(0,1fr) max-content;gap:24px;align-items:start;padding:4px 0 8px;border:0}.dated-entry .year{text-align:right;white-space:nowrap;line-height:1.55}.dated-entry .entry-details{min-width:0}.dated-entry .entry-details p:last-child{margin-bottom:0}@media(max-width:650px){.dated-entry .row{grid-template-columns:1fr;gap:8px}.dated-entry .year{text-align:left;padding-top:0}}.dated-entry .row{position:relative;padding-left:23px;margin-left:5px;border-left:2px solid #cdd5ea}.dated-entry .row::before{content:"";position:absolute;left:-6px;top:11px;width:10px;height:10px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px var(--canvas)}@media(max-width:650px){.dated-entry .row{padding-left:19px}}.teaching-courses{list-style:none;padding:0 0 0 23px;margin:0 0 0 5px;border-left:2px solid #cdd5ea}.teaching-courses li{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:12px 24px;align-items:start;padding:13px 0;border-bottom:1px solid var(--edge)}.teaching-courses li:last-child{border-bottom:0;padding-bottom:5px}.teaching-courses h4{font-size:16px;line-height:1.45;color:var(--ink);font-weight:600;margin:0}.teaching-courses p{font-size:15px;line-height:1.5;color:var(--text);margin:3px 0 0}.teaching-courses .year{font-weight:600}@media(max-width:650px){.teaching-courses{padding-left:19px}.teaching-courses li{grid-template-columns:1fr;gap:4px}}
+      .rag {
+        background: radial-gradient(ellipse at top, #405994, #172b4d 80%);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+      }
+      .rag-flow {
+        display: grid;
+        width: min(100%, 240px);
+        justify-items: center;
+        line-height: 1.25;
+      }
+      .rag-fork {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        width: 100%;
+        gap: 8px;
+        margin-block: 14px;
+      }
+      .rag-fork::before,
+      .rag-fork::after {
+        content: "";
+        position: absolute;
+        left: 25%;
+        right: 25%;
+        height: 7px;
+        border: 1px solid #aebfe2;
+      }
+      .rag-fork::before {
+        bottom: 100%;
+        border-bottom: 0;
+      }
+      .rag-fork::after {
+        top: 100%;
+        border-top: 0;
+      }
+      .rag-query,
+      .rag-output {
+        position: relative;
+      }
+      .rag-query::after,
+      .rag-output::before {
+        content: "";
+        position: absolute;
+        left: 50%;
+        height: 7px;
+        border-left: 1px solid #aebfe2;
+      }
+      .rag-query::after { top: 100%; }
+      .rag-output::before { bottom: 100%; }
+      .rag-fork span,
+      .rag-query,
+      .rag-output {
+        padding: 4px 8px;
+        border: 1px solid #8196c5;
+        border-radius: 6px;
+        background: #ffffff14;
+        text-align: center;
+      }
+      .rag-output {
+        background: #dce8ff;
+        border-color: #dce8ff;
+        color: #172b4d;
+      }
+      .crawler-poster {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 6px;
+        background: linear-gradient(135deg, #172b4d, #344878);
+        color: #fff;
+      }
+      .crawler-poster span {
+        width: 100%;
+        padding: 9px 2px;
+        border: 1px solid #8294c6;
+        border-radius: 6px;
+        background: #ffffff16;
+        text-align: center;
+        font: 700 12px monospace;
+      }
+      .crawler-poster span:last-child {
+        background: #e5ecff;
+        color: #172b4d;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="site">
+      <header class="nav">
+        <div class="nav-inner">
+          <a class="brand" href="#home">Roozbeh Tavanaei</a>
+          <nav class="navlinks">
+            <a href="#publications">Publications</a><a href="#talks">Talks</a
+            ><a href="#projects">Projects</a><a href="#experience">Experience</a
+            ><a href="cv.pdf" target="_blank">CV</a>
+          </nav>
+        </div>
+      </header>
+      <main class="content">
+        <section class="hero" id="home">
+          <div class="hero-copy">
+            <h1>Roozbeh Tavanaei</h1>
+            <p class="intro" style="margin-top:22px">
+              I am an undergraduate student pursuing a B.Sc. in Computer Science
+              at <strong>K. N. Toosi University of Technology (KNTU)</strong>,
+              with research experience at the
+              <strong>Autonomous Intelligent Systems Laboratory (AISL)</strong>
+              at Amirkabir University of Technology.
+            </p>
+            <p class="intro" style="margin-top:14px">
+              My research interests lie at the intersection of
+              <strong
+                >Computer Vision, Vision-Language Models (VLMs), and
+                Representation Learning</strong
+              >, with a particular focus on compositional understanding, scene
+              graph understanding, and graph representation learning.
+            </p>
+            <div class="actions">
+              <a class="button primary" href="cv.pdf" target="_blank">View CV</a
+              ><a class="button" href="#publications">Publications</a
+              ><a class="button" href="#contact">Contact</a>
+            </div>
+            <div class="social">
+              <a
+                href="https://github.com/Roozbeho"
+                target="_blank"
+                rel="noopener"
+                >GitHub</a
+              ><a
+                href="https://www.linkedin.com/in/roozbeh-tavanaei"
+                target="_blank"
+                rel="noopener"
+                >LinkedIn</a
+              ><a href="mailto:roozbehtavanaee@gmail.com">Email</a>
+            </div>
+          </div>
+          <div class="portrait" id="portrait">
+            <img
+              src="images/roozbeh-tavanaei.webp"
+              width="1433"
+              height="2048"
+              alt="Roozbeh Tavanaei">
+          </div>
+        </section>
+        <section class="section" id="education">
+          <h2 class="section-title">Education</h2>
+          <div class="dated-entry">
+            <article class="row">
+              <div class="entry-details">
+                <h3>B.Sc. in Computer Science</h3>
+                <p>K. N. Toosi University of Technology</p>
+              </div>
+              <div class="education-meta">
+                <div class="year">Oct 2023 – Present</div>
+                <p><strong>GPA: 18.51/20 <!-- · Class rank: 1st --></strong></p>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="section" id="publications">
+          <h2 class="section-title">Publications &amp; Manuscripts</h2>
+          <div class="papers">
+            <!-- <article class="paper">
+              <a
+                class="graphcomp-figure"
+                href="research/graphcomp-figure.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="View full GraphComp figure"
+                ><img
+                  src="research/graphcomp-figure.png"
+                  width="1524"
+                  height="1513"
+                  loading="lazy"
+                  alt="GraphComp example showing visual and textual graphs for matching and hard-negative captions"></a>
+              <div>
+                <span class="status">Manuscript in preparation</span>
+                <h3>
+                  Beyond Bag-of-Words: Learning Structured Representations for
+                  Vision-Language Compositionality
+                </h3>
+                <p>
+                  <strong>Roozbeh Tavanaei</strong>, Fardin Ayar, Maryam
+                  Abdolali, Ehsan Javanmardi, Manabu Tsukada, Mahdi Javanmardi
+                </p>
+                <p>
+                  GraphComp explores structured visual-textual representations
+                  for compositional understanding in contrastive vision-language
+                  models.
+                </p>
+              </div>
+            </article> -->
+            <article class="paper">
+              <a
+                class="graphcomp-figure survey-figure"
+                href="research/Compositionality%20in%20Vision-Language%20Models.png"
+                target="_blank"
+                rel="noopener"
+                aria-label="View full compositionality survey taxonomy"
+              >
+                <img
+                  src="research/Compositionality%20in%20Vision-Language%20Models.png"
+                  width="1417"
+                  height="1110"
+                  loading="lazy"
+                  alt="Taxonomy of approaches to compositionality in vision-language models"
+                >
+              </a>
+              <div>
+                <span class="status">TechRxiv preprint · 2026</span>
+                <h3>
+                  Compositionality in Contrastive Vision-Language Models: A
+                  Survey of Methods and Benchmarks
+                </h3>
+                <p>
+                  Maryam Abdolali, Fardin Ayar,
+                  <strong>Roozbeh Tavanaei</strong>, Saba Fathi, Arshia Momtazi,
+                  Ehsan Javanmardi, Manabu Tsukada, Mahdi Javanmardi
+                </p>
+                <p>
+                  A survey of methods and benchmarks for compositional
+                  understanding in contrastive VLMs. Under review at Applied
+                  Soft Computing, as listed in CV.
+                </p>
+                <a
+                  class="resource"
+                  href="https://doi.org/10.36227/techrxiv.177004940.09969046/v1"
+                  target="_blank"
+                  rel="noopener"
+                  >Read preprint</a
+                >
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="section" id="talks">
+          <h2 class="section-title">Talks &amp; Presentations</h2>
+          <div class="talks-grid">
+            <article class="paper talk-card">
+              <a
+                class="talk-poster"
+                href="posters/frontiers-in-ai.webp"
+                target="_blank"
+                rel="noopener"
+                aria-label="View full Frontiers in AI poster"
+                ><img
+                  src="posters/frontiers-in-ai.webp"
+                  width="1449"
+                  height="2048"
+                  loading="lazy"
+                  alt="Official Frontiers in AI poster for Roozbeh Tavanaei's visual representation learning talk"></a>
+              <div>
+                <span class="year">13 December 2026</span>
+                <h3>
+                  The Evolution of Visual Representation Learning: From ViT to
+                  Multimodal Foundation Models
+                </h3>
+                <p>Frontiers in AI · K. N. Toosi University of Technology</p>
+                <p>
+                  From vision transformers and self-supervised learning to
+                  vision-language supervision and multimodal foundation models.
+                </p>
+                <div class="talk-links">
+                  <a
+                    class="resource"
+                    href="https://sites.google.com/view/maryamabdolali/frontiers-in-ai-bootcamp?authuser=0"
+                    target="_blank"
+                    rel="noopener"
+                    >Workshop page</a
+                  >
+                </div>
+              </div>
+            </article>
+            <article class="paper talk-card">
+              <a
+                class="talk-poster"
+                href="posters/diffusion-workshop.webp"
+                target="_blank"
+                rel="noopener"
+                aria-label="View full Diffusion Models workshop poster"
+                ><img
+                  src="posters/diffusion-workshop.webp"
+                  width="1280"
+                  height="1763"
+                  loading="lazy"
+                  alt="Official 18th Iranian Statistics Conference poster for Diffusion Models for Image Generation workshop"></a>
+              <div>
+                <span class="year">29 August 2026</span>
+                <h3>
+                  Diffusion Models for Image Generation: From Theory to Practice
+                </h3>
+                <p>18th Iranian Statistics Conference · Workshop</p>
+                <p>
+                  Mathematical foundations of diffusion models, denoising,
+                  sampling, conditional generation and modern text-to-image
+                  architectures.
+                </p>
+                <div class="talk-links">
+                  <a
+                    class="resource"
+                    href="https://youtu.be/gLMtD114iI8?si=LhyiadzwV0bXF_BT"
+                    target="_blank"
+                    rel="noopener"
+                    >Watch recording</a
+                  ><a
+                    class="resource"
+                    href="https://sites.google.com/view/maryamabdolali/diffusion-workshop?authuser=0"
+                    target="_blank"
+                    rel="noopener"
+                    >Workshop page</a
+                  >
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="section" id="projects">
+          <h2 class="section-title">Selected Projects</h2>
+          <div class="projects">
+            <article class="project">
+              <div class="visual pitch">
+                <i class="point" style="left:25%;top:25%"></i
+                ><i class="point" style="left:33%;top:70%"></i
+                ><i
+                  class="point"
+                  style="left:42%;top:45%;background:#eac67e"
+                ></i
+                ><i
+                  class="point"
+                  style="left:70%;top:30%;background:#eac67e"
+                ></i
+                ><i class="point" style="left:75%;top:75%"></i>
+              </div>
+              <div class="project-content">
+                <h3>Football Vision Analytics</h3>
+                <p>
+                  Player detection, tracking, team classification, ball
+                  possession and tactical visualization.
+                </p>
+                <div class="tech">
+                  <span>Python</span><span>YOLOv8</span><span>OpenCV</span>
+                </div>
+                <a
+                  class="resource"
+                  href="https://github.com/Roozbeho/Football-Vision-Analytics"
+                  target="_blank"
+                  rel="noopener"
+                  >View on GitHub</a
+                >
+              </div>
+            </article>
+            <article class="project">
+              <div class="visual rag" role="img"
+                aria-label="A query uses BM25 and dense retrieval, then results are reranked to provide context">
+                <div class="rag-flow" aria-hidden="true">
+                  <strong class="rag-query">Query</strong>
+                  <div class="rag-fork">
+                    <span>BM25</span>
+                    <span>Dense search</span>
+                  </div>
+                  <strong class="rag-output">Reranked context</strong>
+                </div>
+              </div>
+              <div class="project-content">
+                <h3>Retrieval-Augmented Generation</h3>
+                <p>
+                  Hybrid retrieval with dense embeddings, BM25, semantic search
+                  and neural reranking.
+                </p>
+                <div class="tech">
+                  <span>Python</span><span>Transformers</span><span>BM25</span>
+                </div>
+                <a
+                  class="resource"
+                  href="https://github.com/Roozbeho/Najm-NLP"
+                  target="_blank"
+                  rel="noopener"
+                  >View on GitHub</a
+                >
+              </div>
+            </article>
+            <article class="project">
+              <div
+                class="visual wave"
+                aria-label="Illustrative signal features"
+              >
+                <i style="height:25px"></i><i style="height:50px"></i
+                ><i style="height:38px"></i><i style="height:80px"></i
+                ><i style="height:106px"></i><i style="height:43px"></i
+                ><i style="height:65px"></i><i style="height:90px"></i
+                ><i style="height:30px"></i><i style="height:53px"></i
+                ><i style="height:20px"></i>
+              </div>
+              <div class="project-content">
+                <h3>STW-NET-D</h3>
+                <p>
+                  Deep learning detection of cache side-channel attacks using
+                  wavelet features and knowledge distillation.
+                </p>
+                <div class="tech">
+                  <span>PyTorch</span><span>CNN</span><span>C</span>
+                </div>
+                <a
+                  class="resource"
+                  href="https://github.com/Roozbeho/Cache-attack-detection"
+                  target="_blank"
+                  rel="noopener"
+                  >View on GitHub</a
+                >
+              </div>
+            </article>
+            <article class="project">
+              <div class="visual crawler-poster" role="img"
+                aria-label="Crawler workflow from seed URLs through concurrent fetching to CSV export">
+                <span>Seed URLs</span>
+                <span>Fetch</span>
+                <span>CSV</span>
+              </div>
+              <div class="project-content">
+                <h3>FastWebCrawler</h3>
+                <p>
+                  Asynchronous Python crawler that follows links, extracts text,
+                  and exports pages to CSV with configurable concurrency and retries.
+                </p>
+                <div class="tech">
+                  <span>Python</span><span>asyncio</span><span>aiohttp</span>
+                </div>
+                <a class="resource" href="https://github.com/Roozbeho/FastWebCrawler"
+                  target="_blank" rel="noopener">View on GitHub</a>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section class="section" id="experience">
+          <h2 class="section-title">Research Experience</h2>
+          <div class="dated-entry">
+            <article class="row">
+              <div class="entry-details">
+                <h3>Research Assistant Intern</h3>
+                <p>
+                  Autonomous Intelligent Systems Laboratory · Amirkabir
+                  University of Technology
+                </p>
+                <p>
+                  Research on vision-language models, scene graph understanding,
+                  graph representations and compositional reasoning.
+                </p>
+                <p>
+                  <strong>Supervisors:</strong> Prof. Maryam Abdolali and Prof.
+                  Mahdi Javanmardi
+                </p>
+              </div>
+              <div class="year">Jul 2025 – Present</div>
+            </article>
+          </div>
+        </section>
+        <section class="section" id="teaching">
+          <h2 class="section-title">Teaching Experience</h2>
+          <div class="dated-entry">
+            <article class="row">
+              <div class="entry-details">
+                <h3>Teaching Assistant</h3>
+                <p>K. N. Toosi University of Technology</p>
+              </div>
+              <div class="year">2024 – Present</div>
+            </article>
+            <ul class="teaching-courses">
+              <li>
+                <div>
+                  <h4>Artificial Intelligence</h4>
+                  <p>Under the supervision of Dr. Saadat</p>
+                </div>
+                <span class="year">Oct 2026 – Feb 2027</span>
+              </li>
+              <li>
+                <div>
+                  <h4>Operating Systems</h4>
+                  <p>Under the supervision of Dr. Saadat</p>
+                </div>
+                <span class="year">Oct 2026 – Feb 2027</span>
+              </li>
+              <li>
+                <div>
+                  <h4>Data Mining</h4>
+                  <p>Under the supervision of Dr. Abdolali</p>
+                </div>
+                <span class="year">Feb 2026 – Jul 2026</span>
+              </li>
+              <li>
+                <div>
+                  <h4>Advanced Programming</h4>
+                  <p>Under the supervision of Dr. Ahmadzadeh</p>
+                </div>
+                <span class="year">Feb 2026 – Jul 2026</span>
+              </li>
+              <li>
+                <div>
+                  <h4>Foundations of Theory of Computation</h4>
+                  <p>Under the supervision of Dr. Jowhari</p>
+                </div>
+                <span class="year">Feb 2026 – Jul 2026</span>
+              </li>
+              <li>
+                <div>
+                  <h4>Fundamentals of Computer and Programming</h4>
+                  <p>Under the supervision of Dr. Ahmadzadeh</p>
+                </div>
+                <span class="year">Oct 2025 – Feb 2026</span>
+              </li>
+            </ul>
+          </div>
+        </section>
+        <footer id="contact" class="footer">
+          <strong>Contact</strong>
+          <p>
+            <a class="textlink" href="mailto:roozbehtavanaee@gmail.com"
+              >roozbehtavanaee@gmail.com</a
+            >
+            · Tehran, Iran ·
+            <a class="textlink" href="cv.pdf" target="_blank"
+              >Curriculum Vitae</a
+            >
+          </p>
+        </footer>
+      </main>
+    </div>
+    <script>
+      const links=[...document.querySelectorAll('.navlinks a[href^="#"]')];const sectionMap=links.map(a=>[a,document.querySelector(a.getAttribute('href'))]).filter(x=>x[1]);
+      function updateNav(){let current=sectionMap[0];for(const pair of sectionMap){if(pair[1].getBoundingClientRect().top<=145)current=pair;}for(const [a] of sectionMap){a.classList.toggle('active',a===current[0]);if(a===current[0])a.setAttribute('aria-current','location');else a.removeAttribute('aria-current');}}
+      window.addEventListener('scroll',updateNav,{passive:true});updateNav();
+    </script>
+  </body>
+</html>
