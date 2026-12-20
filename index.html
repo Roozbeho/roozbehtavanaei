@@ -21,6 +21,13 @@
       @media(max-width:900px){.nav-inner{gap:16px;padding:0 24px}.navlinks{gap:13px}.hero{grid-template-columns:1fr 190px;gap:25px}.paper{grid-template-columns:170px 1fr}.projects{grid-template-columns:repeat(2,1fr)}}
       @media(max-width:650px){html{scroll-padding-top:142px}.nav-inner{min-height:auto;padding:14px 20px;display:block}.navlinks{margin-top:9px;gap:8px 13px}.navlinks a:last-child{padding:3px 10px}.content{padding:0 18px}.hero{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:20px;padding:27px 0 32px}.portrait{width:155px;height:175px;border-radius:10px}.hero h1{font-size:37px}.subtitle{font-size:17px}.paper{grid-template-columns:1fr}.visual{height:140px}.projects{grid-template-columns:1fr}.section-title{font-size:24px}.row,.timeline .row{grid-template-columns:1fr;gap:3px}.timeline .row>div:nth-child(2){padding-left:19px}.timeline .row:has(+.row)>div:nth-child(2):after{display:none}.timeline .row{padding-bottom:18px}}
       @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
+      .project-poster {
+        display: block;
+        width: 100%;
+        height: 145px;
+        object-fit: contain;
+        background: #0c1937;
+      }
       /* Talk posters preserve their original aspect ratios. */
       .talks-grid{display:grid;gap:14px}.talk-card{grid-template-columns:190px minmax(0,1fr);align-items:center}.talk-poster{display:flex;align-items:center;justify-content:center;min-height:194px;border-radius:8px;background:#eef0fa;padding:10px;overflow:hidden}.talk-poster img{height:184px;width:auto;max-width:100%;object-fit:contain;display:block;border-radius:4px;box-shadow:0 3px 12px #172b4d25;transition:transform .2s ease}.talk-poster:hover img{transform:scale(1.025)}.talk-card .year{display:inline-block;margin-bottom:7px}.talk-links{display:flex;gap:18px;flex-wrap:wrap}.talk-links .resource{margin-top:8px}
       @media(max-width:650px){.talk-card{grid-template-columns:1fr}.talk-poster{min-height:200px}.talk-poster img{height:200px}}
@@ -359,6 +366,30 @@
         <section class="section" id="projects">
           <h2 class="section-title">Selected Projects</h2>
           <div class="projects">
+            <article class="project">
+              <img
+                class="project-poster"
+                src="posters/customer-support-ai.webp"
+                width="1200"
+                height="500"
+                loading="lazy"
+                alt="A call recording becomes a transcript with highlighted excerpts that lead to two support tickets."
+              >
+              <div class="project-content">
+                <h3>Customer Support AI</h3>
+                <p>
+                  Transcribes recorded support calls with timestamps
+                  and extracts complaints linked to specific excerpts. It routes
+                  each complaint to the appropriate department as a ticket and
+                  sends uncertain cases for human review.
+                </p>
+                <div class="tech">
+                  <span>FastAPI</span><span>React</span><span>Speech recognition</span>
+                </div>
+                <a class="resource" href="https://github.com/Roozbeho/Customer-Support-AI"
+                  target="_blank" rel="noopener">View on GitHub</a>
+              </div>
+            </article>
             <article class="project">
               <div class="visual pitch">
                 <i class="point" style="left:25%;top:25%"></i
